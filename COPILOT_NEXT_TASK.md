@@ -17,6 +17,12 @@ Turn the already-merged Pierre-powered mobile workspace MVP into a **verified, e
 - A .github/workflows/fortify.yml template exists and may require paid vendor configuration/secrets. Its presence does not constitute a successful security scan.
 - No successful GitHub Actions run has been independently confirmed.
 
+## Updated observations (2026-12-11 AWST hourly session)
+- `.github/workflows/ci.yml` exists on root (Community CI, currently `workflow_dispatch` only; Node 24, npm ci/typecheck/test/build/audit/clean-diff). Branch `chore/ci-triggers-on-push-pr` already adds push-to-root and pull_request-to-root triggers.
+- `.devcontainer/devcontainer.json` exists with Node 24 image, postCreate npm ci, port 5173 forward, and mobile-friendly editor settings.
+- VERIFICATION.md records a successful local and CI run of the verification commands (30 tests, clean audit). Browser/phone visual checks remain NOT RUN.
+- Open draft PR #2 documents Copilot Community workflow; review comment added noting the above progress.
+
 ## Work packets (complete in order; stop only for a genuine blocker)
 
 ### 1. Inspect and reproduce the baseline
